@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiumzgi Tinsue · software engineer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background:linear-gradient(135deg,rgba(190, 35, 35, 0.501),rgba(30, 30, 139, 0.529),rgba(27, 194, 27, 0.522));
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .nav-bar {
+      display: flex;
+      position: fixed;
+      top:0;
+      right:0;
+      left:0;
+      height: 60px;
+      align-items: center;
+      justify-content: space-between;
+      padding-left: 20px;
+      padding-right: 20px;
+      background-color:rgba(144, 10, 156, 0.393);
+      border-radius: 1rem;
+      border: 1px solid rgb(102, 140, 102);
+
+    }
+    .nav-links{
+      display:flex;
+      gap:35px;
+    }
+    .portfolio {
+      max-width: 1100px;
+      width: 100%;
+      background-color: rgba(225, 209, 209, 0.607);
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.1);
+      padding: 2.5rem 2.2rem;
+      border: 1px solid #eef2f6;
+      margin-top: 80px;
+    }
+
+    /* header / intro */
+    .intro {
+      margin-bottom: 3.5rem;
+    }
+
+    .intro h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+
+    .tagline {
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: #475569;
+      margin-bottom: 1.2rem;
+      border-left: 5px solid #94a3b8;
+      padding-left: 1.2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+      margin-top: 1rem;
+      align-items: center;
+    }
+
+    .contact-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3b5b8c;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.15s;
+      border-bottom: 1px solid transparent;
+    }
+
+    .contact-links a:hover {
+      color: #1e3a8a;
+      border-bottom-color: #1e3a8a;
+    }
+
+    /* section titles */
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title span {
+      background: #e9eef4;
+      color: #1e293b;
+      font-size: 1rem;
+      font-weight: 500;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      letter-spacing: 0;
+      margin-top: 2px;
+    }
+.skill-title {
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+      color: #0f172a;
+      margin-bottom: 1.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+     
+}
+    /* project grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .project-card {
+      background: #ffffff;
+      border: 1px solid #e6edf4;
+      border-radius: 1.5rem;
+      padding: 1.6rem 1.5rem 1.8rem;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .project-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .project-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+      color: #0b1e33;
+    }
+
+    .project-desc {
+      color: #475569;
+      font-size: 0.98rem;
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .tag {
+      background: #eef2f6;
+      padding: 0.25rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #2d3f5e;
+      letter-spacing: 0.01em;
+    }
+
+    .project-link {
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: auto;
+      transition: gap 0.15s;
+    }
+
+    .project-link:hover {
+      gap: 0.6rem;
+      color: #1d4ed8;
+    }
+
+    /* about / skills */
+    .about-section {
+      background: #f8fafc;
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #e9eef3;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: #334155;
+      margin-bottom: 1.6rem;
+      max-width: 75ch;
+    }
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      marg
+    }
+
+    .skill-badge {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      column-gap:30px;
+      background: white;
+      border: 1px solid #d9e2ec;
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #1e3a5f;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .skill-grid1,.skill-grid2,.skill-grid3 {
+      display:flex;
+      flex-direction:column;
+      justify-content:start;
+      gap:20px;
+      
+    }
+
+
+    hr {
+      border: none;
+      border-top: 2px solid #eef2f6;
+      margin: 2rem 0 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+      padding-top: 1rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 600px) {
+      body {
+        padding: 1rem;
+      }
+
+      .portfolio {
+        padding: 1.8rem 1.4rem;
+        border-radius: 1.5rem;
+      }
+
+      .intro h1 {
+        font-size: 2.2rem;
+      }
+
+      .tagline {
+        font-size: 1.1rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-bar">
+      <div>
+        <a >Home</a>
+      </div>
+      <div class="nav-links">
+        <a href="#about">about</a>
+        <a href="#skills">skills</a>
+        <a href="#project">projects</a>
+        <a href="#contact">contact</a>
+      </div>
+    </nav>
+  </header>
+  <main class="portfolio">
+    <div class="intro">
+    <img src="profile.jpg" alt="tiumzgi tinsue" class="profile pic">
+      <h1>Tiumzgi Tinsue</h1> 
+      <div class="tagline">3rd year software engineering student</div>
+      <section id="contact">
+      <div class="contact-links">
+        <a href="https://t.me/Tuem23" target="_blank">http://t.me/Tuem23</a>
+        <a href="https://youtube.com/@tuemzgi" target="_blank">https://youtube.com@tuemzgi</a>
+      </div>
+      </section>
+    </div>
+    <section id="about">
+        <div class="section-title">about</div>
+    <div class="about-section">
+ <p class="about-text">
+        I'm a 3rd year software engineering student passionate about building clean, 
+        accessible software. I enjoy solving problems with code and learning new 
+        technologies. Currently exploring full‑stack development, system design, 
+        and open‑source contributions.
+      </p>
+      </div>
+    </section>
+<section id="skills">
+      <div class="skill-title">skill</div>
+      <div class="skill-badge">
+        <div class="skill-grid1">
+          <span class="skill-badge">HTML5</span>
+          <span class="skill-badge">CSS3 / Flex & Grid</span>
+          <span class="skill-badge">JavaScript (ES6+)</span>
+          </div>
+        <div class="skill-grid2">
+          <span class="skill-badge">Node.js</span>
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">Git & GitHub</span>
+        </div>
+        <div class="skill-grid3">
+          <span class="skill-badge">REST APIs</span>
+          <span class="skill-badge">SQL</span>
+          <span class="skill-badge">React</span>
+        </div>
+      </div>
+    </section>
+    <section id="project"> 
+    <div class="section-title">
+      selected projects <span>2</span>
+    </div>
+  </section>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <h3>library management system</h3>
+        <p class="project-desc">
+          A modern system for registering, borrowing, and returning books. 
+          Includes member records, book search, and loan tracking.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Design</span>
+          <span class="tag">Development</span>
+          <span class="tag">Database</span>
+        </div>
+        <a href="#" class="project-link">view project →</a>
+      </article>
+      <article class="project-card">
+        <h3>barber shop management</h3>
+        <p class="project-desc">
+          An application for booking appointments, managing customer records, 
+          and tracking services. Simple to use for both customers and owners.
+        </p>
+        <div class="project-tags">
+          <span class="tag">Web</span>
+          <span class="tag">Mobile</span>
+          <span class="tag">Database</span>
+        </div>
+        <a href="#" class="project-link">view project →</a>
+      </article>
+    </div>
+    <hr> 
+    <footer>
+      2026 Tiumzgi Tinsue: we create solutions
+    </footer>
+  </main>
+</body>
+</html>
