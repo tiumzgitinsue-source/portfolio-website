@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tiumzgi Tinsue · software engineer</title>
+
   <style>
     * {
       margin: 0;
@@ -11,8 +12,13 @@
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
     body {
-      background:linear-gradient(135deg,rgba(190, 35, 35, 0.501),rgba(30, 30, 139, 0.529),rgba(27, 194, 27, 0.522));
+      background: linear-gradient(135deg,rgba(190, 35, 35, 0.501),rgba(30, 30, 139, 0.529),rgba(27, 194, 27, 0.522));
       font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       color: #1e293b;
       line-height: 1.6;
@@ -20,27 +26,37 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
-    }
+    } 
     .nav-bar {
       display: flex;
-      position: fixed;
-       top:0;
-      right:0;
-      left:0;
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
       height: 60px;
-    align-items: center; 
+      align-items: center;
       justify-content: space-between;
       padding-left: 20px;
       padding-right: 20px;
-      background-color:rgba(144, 10, 156, 0.393);
+      background-color: rgba(144, 10, 156, 0.393);
       border-radius: 1rem;
       border: 1px solid rgb(102, 140, 102);
+      z-index: 1000;
+    }
 
+    .nav-bar a {
+      text-decoration: none;
+      color: #1e293b;
+      font-weight: 500;
     }
-    .nav-links{
-      display:flex;
-      gap:35px;
+.nav-bar a:hover {
+      color: #e4dfee;
     }
+    .nav-links {
+      display: flex;
+      gap: 35px;
+    }
+
     .portfolio {
       max-width: 1100px;
       width: 100%;
@@ -51,6 +67,7 @@
       border: 1px solid #eef2f6;
       margin-top: 80px;
     }
+
     .intro {
       margin-bottom: 3.5rem;
     }
@@ -81,7 +98,7 @@
       align-items: center;
     }
 
-    .contact-links a { 
+    .contact-links a {
       text-decoration: none;
       font-weight: 500;
       color: #3b5b8c;
@@ -90,6 +107,7 @@
       gap: 0.4rem;
       transition: color 0.15s;
       border-bottom: 1px solid transparent;
+      overflow-wrap: anywhere;
     }
 
     .contact-links a:hover {
@@ -97,7 +115,6 @@
       border-bottom-color: #1e3a8a;
     }
 
-    /* section titles */
     .section-title {
       font-size: 1.9rem;
       font-weight: 600;
@@ -115,23 +132,23 @@
       color: #1e293b;
       font-size: 1rem;
       font-weight: 500;
-      margin-bottom: 0.2;
       padding: 0.3rem 0.8rem;
       border-radius: 100px;
       letter-spacing: 0;
       margin-top: 2px;
     }
-.skill-title {
-  font-size: 1.9rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+
+    .skill-title {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
       color: #0f172a;
-      margin-bottom: 1.9rem;
+      margin-bottom: 0;
       display: flex;
       align-items: center;
       gap: 0.75rem;
-     
-}
+    }
+
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -163,7 +180,6 @@
       margin-bottom: 0.5rem;
       color: #0b1e33;
     }
-
     .project-desc {
       color: #475569;
       font-size: 0.98rem;
@@ -204,6 +220,7 @@
       gap: 0.6rem;
       color: #1d4ed8;
     }
+
     .about-section {
       background: #f8fafc;
       border-radius: 1.5rem;
@@ -211,22 +228,21 @@
       margin-bottom: 1.5rem;
       border: 1px solid #e9eef3;
     }
+
     .about-text {
       font-size: 1.05rem;
       color: #334155;
       margin-bottom: 1.6rem;
       max-width: 75ch;
     }
+
     .skill-list {
       display: flex;
       flex-wrap: wrap;
       gap: 0.8rem;
-       }
-    
+    }
+
     .skill-badge {
-      display: grid;
-      grid-template-columns:repeat(3,1fr);
-      column-gap:30px;
       background: white;
       border: 1px solid #d9e2ec;
       padding: 0.5rem 1.3rem;
@@ -236,13 +252,30 @@
       color: #1e3a5f;
       box-shadow: 0 1px 2px rgba(0,0,0,0.02);
     }
-    .skill-grid1,.skill-grid2,.skill-grid3 {
-      display:flex;
-      flex-direction:column;
-      justify-content:start;
-      gap:20px;
-      
+
+    .skill-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding:0 30px;
+      margin-top: 0;
     }
+
+    .skill-grid,
+    .skill-grid,
+    .skill-grid {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+    .skill-grid,
+    .skill-grid,
+    .skill-grid span{
+        padding: 20px 15px;
+        text-align: center;
+    }
+
     .profile-pic {
       width: 120px;
       height: 120px;
@@ -250,7 +283,7 @@
       object-fit: cover;
       margin-bottom: 1.5rem;
       border: 4px solid #e2e8f0;
-    } 
+    }
 
     hr {
       border: none;
@@ -264,44 +297,170 @@
       font-size: 0.9rem;
       padding-top: 1rem;
     }
-    @media (max-width: 600px) {
+
+    @media (max-width: 768px) {
       body {
         padding: 1rem;
       }
 
       .portfolio {
-        padding: 1.8rem 1.4rem;
-        border-radius: 1.5rem;
+        width: 100%;
+        max-width: 100%;
+        padding: 2rem 1.5rem;
+        border-radius: 2.5rem;
+        margin-top: 75px;
+      }
+
+      .nav-bar {
+        padding: 0 15px;
+      }
+
+      .nav-links {
+        gap: 20px;
       }
 
       .intro h1 {
-        font-size: 2.2rem;
+        font-size: 2.5rem;
       }
 
       .tagline {
-        font-size: 1.1rem;
-      }
-
-      .section-title {
-        font-size: 1.5rem;
+        font-size: 1.15rem;
       }
 
       .projects-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .project-card {
+        padding: 1.3rem;
+      }
+
+      .skill-columns {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .about-section {
         padding: 1.5rem;
       }
     }
+
+    @media (max-width: 500px) {
+      body {
+        padding: 0.5rem;
+      }
+
+      .nav-bar {
+        height: 55px;
+        padding: 0 10px;
+        border-radius: 0.5rem;
+      }
+
+      .nav-bar a {
+        font-size: 0.78rem;
+      }
+
+      .nav-links {
+        gap: 12px;
+      }
+
+      .portfolio {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.5rem 1rem;
+        margin-top: 65px;
+        border-radius: 1.5rem;
+      }
+
+      .intro {
+        margin-bottom: 2rem;
+      }
+
+      .profile-pic {
+        width: 100px;
+        height: 100px;
+      }
+
+      .intro h1 {
+        font-size: 2rem;
+        overflow-wrap: anywhere;
+      }
+
+      .tagline {
+        font-size: 1rem;
+        padding-left: 0.8rem;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      .contact-links a {
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+      }
+
+      .section-title,
+      .skill-title {
+        font-size: 1.5rem;
+      }
+
+      .about-section {
+        padding: 1.2rem;
+      }
+
+      .about-text {
+        font-size: 0.95rem;
+      }
+      .skill-columns {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .skill-grid1,
+      .skill-grid2,
+      .skill-grid3 {
+        gap: 12px;
+      }
+
+      .skill-badge {
+        font-size: 0.85rem;
+        padding: 0.5rem 1rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .project-card {
+        padding: 1.3rem;
+      }
+
+      .project-card h3 {
+        font-size: 1.2rem;
+      }
+
+      .project-desc {
+        font-size: 0.9rem;
+      }
+
+      footer {
+        font-size: 0.8rem;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header>
     <nav class="nav-bar">
       <div>
         <a href="#about">Home</a>
       </div>
+
       <div class="nav-links">
         <a href="#about">about</a>
         <a href="#skills">skills</a>
@@ -310,84 +469,104 @@
       </div>
     </nav>
   </header>
+
   <main class="portfolio">
     <div class="intro">
-    <img src="images/profile.jpg" alt="tiumzgi tinsue" class="profile-pic">
-      <h1>Tiumzgi Tinsue</h1> 
+      <img src="images/profile.jpg" alt="tiumzgi tinsue" class="profile-pic">
+
+      <h1>Tiumzgi Tinsue</h1>
+
       <div class="tagline">3rd year software engineering student</div>
+
       <section id="contact">
-      <div class="contact-links">
-        <a href="https://t.me/Tuem23" target="_blank">http://t.me/Tuem23</a>
-        <a href="https://youtube.com/@tuemzgi" target="_blank">https://youtube.com@tuemzgi</a>
-      </div>
+        <div class="contact-links">
+          <a href="https://t.me/Tuem23" target="_blank">http://t.me/Tuem23</a>
+          <a href="https://youtube.com/@tuemzgi" target="_blank">https://youtube.com@tuemzgi</a>
+        </div>
       </section>
     </div>
+
     <section id="about">
-        <div class="section-title">about</div>
-    <div class="about-section">
- <p class="about-text">
-        I'm a 3rd year software engineering student passionate about building clean, 
-        accessible software. I enjoy solving problems with code and learning new 
-        technologies. Currently exploring full‑stack development, system design, 
-        and open‑source contributions.
-      </p>
+      <div class="section-title">about</div>
+
+      <div class="about-section">
+        <p class="about-text">
+          I'm a 3rd year software engineering student passionate about building clean,
+          accessible software. I enjoy solving problems with code and learning new
+          technologies. Currently exploring full-stack development, system design,
+          and open-source contributions.
+        </p>
       </div>
     </section>
-<section id="skills">
+
+    <section id="skills">
       <div class="skill-title">skill</div>
-      <div class="skill-badge">
-        <div class="skill-grid1">
+
+      <div class="skill-columns">
+        <div class="skill-grid">
           <span class="skill-badge">HTML5</span>
           <span class="skill-badge">CSS3 / Flex & Grid</span>
           <span class="skill-badge">JavaScript (ES6+)</span>
-          </div>
-        <div class="skill-grid2">
+        </div>
+
+        <div class="skill-grid">
           <span class="skill-badge">Node.js</span>
           <span class="skill-badge">Python</span>
           <span class="skill-badge">Git & GitHub</span>
         </div>
-        <div class="skill-grid3">
+
+        <div class="skill-grid">
           <span class="skill-badge">REST APIs</span>
           <span class="skill-badge">SQL</span>
           <span class="skill-badge">React</span>
         </div>
       </div>
     </section>
-    <section id="project"> 
-    <div class="section-title">
-      selected projects <span>2</span>
-    </div>
-  </section>
+
+    <section id="project">
+      <div class="section-title">
+        selected projects <span>2</span>
+      </div>
+    </section>
 
     <div class="projects-grid">
       <article class="project-card">
         <h3>library management system</h3>
+
         <p class="project-desc">
-          A modern system for registering, borrowing, and returning books. 
+          A modern system for registering, borrowing, and returning books.
           Includes member records, book search, and loan tracking.
         </p>
+
         <div class="project-tags">
           <span class="tag">Design</span>
           <span class="tag">Development</span>
           <span class="tag">Database</span>
         </div>
+
         <a href="#" class="project-link">view project →</a>
       </article>
+
       <article class="project-card">
         <h3>barber shop management</h3>
+
         <p class="project-desc">
-          An application for booking appointments, managing customer records, 
+          An application for booking appointments, managing customer records,
           and tracking services. Simple to use for both customers and owners.
         </p>
+
         <div class="project-tags">
           <span class="tag">Web</span>
           <span class="tag">Mobile</span>
           <span class="tag">Database</span>
         </div>
+
         <a href="#" class="project-link">view project →</a>
       </article>
     </div>
-    <hr> 
+
+    <hr>
+
     <footer>
       ©2026 Tiumzgi Tinsue: we create solutions
     </footer>
